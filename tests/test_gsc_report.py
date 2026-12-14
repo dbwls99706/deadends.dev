@@ -73,6 +73,23 @@ class TestPrintReport:
         ]
         assert gsc_report.print_report(results, {})[0] == "https://deadends.dev/visa/"
 
+    def test_undiscovered_hubs_rank_above_crawled_hubs(self):
+        results = [
+            self._result("https://deadends.dev/python/", "Crawled - currently not indexed"),
+            self._result("https://deadends.dev/country/nz/", gsc_report.UNKNOWN_STATE),
+        ]
+        assert gsc_report.print_report(results, {}) == [
+            "https://deadends.dev/country/nz/",
+            "https://deadends.dev/python/",
+        ]
+
+    def test_undiscovered_detail_page_stays_below_hubs(self):
+        results = [
+            self._result("https://deadends.dev/visa/deep-slug/", gsc_report.UNKNOWN_STATE),
+            self._result("https://deadends.dev/visa/", "Crawled - currently not indexed"),
+        ]
+        assert gsc_report.print_report(results, {})[0] == "https://deadends.dev/visa/"
+
     def test_shortlist_is_capped_at_the_daily_quota(self):
         results = [
             self._result(f"https://deadends.dev/d{i}/", "URL is unknown to Google")

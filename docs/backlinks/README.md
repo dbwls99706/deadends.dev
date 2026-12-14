@@ -25,6 +25,7 @@ tracker - see each kit file for the exact fork-and-edit link.
 | 2026-11-23 | habitoai/awesome-mcp-servers (Knowledge and Memory) | drafted, awaiting human submission - entry includes a direct `[Homepage](https://deadends.dev)` link | [2026-11-23-habitoai-awesome-mcp-servers.md](2026-11-23-habitoai-awesome-mcp-servers.md) |
 | 2026-11-30 | marcelscruz/public-apis (Development) | drafted, awaiting human submission - links `https://deadends.dev` directly (custom domain required; never the vercel.app endpoint) | [2026-11-30-marcelscruz-public-apis.md](2026-11-30-marcelscruz-public-apis.md) |
 | 2026-12-07 | toolsdk-ai/toolsdk-mcp-registry (packages/knowledge-memory, new JSON file) | drafted, awaiting human submission - requires starring the repo first (PR template checkbox) | [2026-12-07-toolsdk-mcp-registry.md](2026-12-07-toolsdk-mcp-registry.md) |
+| 2026-12-14 | public-api-lists/public-api-lists (Development) | drafted, awaiting human submission - links `https://deadends.dev` directly, no star gate | [2026-12-14-public-api-lists.md](2026-12-14-public-api-lists.md) |
 
 **Traction blocker (found 2026-11-23):** `dbwls99706/deadends.dev` has 0 GitHub
 stars and 0 forks. Curated lists with a traction bar (e.g. `kyrolabs/awesome-agents`,
@@ -39,6 +40,12 @@ without one, and prefer entries that can link `https://deadends.dev` itself: the
 **Rejected as unfit (2026-12-07), do not re-pitch:** `awesomedata/awesome-public-datasets`
 (apd-core). Its rules require linking the GitHub repo rather than the site, and it rejects
 agent-made dataset entries that "exist primarily to send traffic to your website".
+
+**Rejected as unfit (2026-12-14), do not re-pitch until noted:** `AlexMili/Awesome-MCP`
+(auto-closes PRs from repos under 10 stars - revisit once we pass that);
+`SecretiveShell/Awesome-llms-txt` (links `/llms.txt` only, robots-disallowed for Googlebot,
+spammy neighbours); `ever-works/awesome-mcp-servers` (platform-generated, no PR path);
+`PipedreamHQ/awesome-mcp-servers` (Pipedream's own integrations only).
 
 ## Status values
 
@@ -61,4 +68,4 @@ tracker. No further action needed on this channel.
 `https://deadends.dev/mcp`, does not answer - `deadends.dev` is GitHub Pages
 (`GET` 404, `POST` 405). The working endpoint is
 `https://deadends-dev.vercel.app/mcp/` (trailing slash required). The registry
-entry (still `https://deadends.dev/mcp` at v0.9.0, re-checked 2026-12-07), `server.json`, README and kits dated before 2026-11-02 cite the dead URL.
+entry (still `https://deadends.dev/mcp` at v0.9.0, re-checked 2026-12-14), `server.json`, README and kits dated before 2026-11-02 cite the dead URL.
