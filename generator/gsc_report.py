@@ -56,6 +56,7 @@ CALL_SPACING_SEC = 0.15
 
 # Anything other than this means Google has the URL but has not indexed it.
 INDEXED_STATE = "Submitted and indexed"
+UNKNOWN_STATE = "URL is unknown to Google"
 
 SCOPES = ["https://www.googleapis.com/auth/webmasters"]
 
@@ -274,8 +275,18 @@ def print_report(results: list[dict], previous: dict) -> list[str]:
     # Biggest content hubs first: hubs pass crawl equity down to their
     # detail pages, so a request there unlocks the most. Utility pages
     # (/search/, /about/, ...) come last - see rank_key().
+    # Within a tier, URLs Google has never discovered outrank ones it crawled
+    # and declined: a request is the only thing that puts an unknown URL in
+    # the crawl queue at all, while a crawled one has already been judged.
+    # Without this the same ten crawled hubs headed the list every week and
+    # the undiscovered ones never surfaced.
     weights = hub_weights()
-    shortlist = [r["url"] for r in sorted(pending, key=lambda r: rank_key(r["url"], weights))]
+
+    def shortlist_key(r: dict) -> tuple:
+        tier, *rest = rank_key(r["url"], weights)
+        return (tier, r.get("coverage") != UNKNOWN_STATE, *rest)
+
+    shortlist = [r["url"] for r in sorted(pending, key=shortlist_key)]
     shortlist = shortlist[:10]
     if shortlist:
         print("\n  Request indexing by hand in Search Console (URL Inspection),")
