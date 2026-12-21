@@ -26,6 +26,7 @@ tracker - see each kit file for the exact fork-and-edit link.
 | 2026-11-30 | marcelscruz/public-apis (Development) | drafted, awaiting human submission - links `https://deadends.dev` directly (custom domain required; never the vercel.app endpoint) | [2026-11-30-marcelscruz-public-apis.md](2026-11-30-marcelscruz-public-apis.md) |
 | 2026-12-07 | toolsdk-ai/toolsdk-mcp-registry (packages/knowledge-memory, new JSON file) | drafted, awaiting human submission - requires starring the repo first (PR template checkbox) | [2026-12-07-toolsdk-mcp-registry.md](2026-12-07-toolsdk-mcp-registry.md) |
 | 2026-12-14 | public-api-lists/public-api-lists (Development) | drafted, awaiting human submission - links `https://deadends.dev` directly, no star gate | [2026-12-14-public-api-lists.md](2026-12-14-public-api-lists.md) |
+| 2026-12-21 | yzfly/Awesome-MCP-ZH (🧠 知识、记忆与 RAG) | drafted, awaiting human submission - Chinese-language list, entry text in Chinese; links the repo plus `https://deadends.dev`, no star gate | [2026-12-21-yzfly-awesome-mcp-zh.md](2026-12-21-yzfly-awesome-mcp-zh.md) |
 
 **Traction blocker (found 2026-11-23):** `dbwls99706/deadends.dev` has 0 GitHub
 stars and 0 forks. Curated lists with a traction bar (e.g. `kyrolabs/awesome-agents`,
